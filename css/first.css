@@ -1,0 +1,52 @@
+:root{
+    --bg-color: rgb(13, 13, 14);
+    --txt-color: rgb(162, 162, 162);
+    --hdr-color: rgb(88, 1, 132);
+    --hdr-color2: rgb(149, 6, 220);
+    --lnk-color-us: rgb(213, 46, 0);
+    --lnk-color-s: rgb(213, 46, 129);
+
+}
+
+
+
+body {
+    font-family: montserrat, Bold;
+    font-size: 0.8rem;
+    line-height: 1.3rem;
+    color:var(--txt-color);
+    background-color: var(--bg-color);
+}
+h1{
+    font-size: 2rem;
+    color: var(--hdr-color);
+    text-align: center;
+}
+h3{
+    font-size: 1.3rem;
+    color: var(--hdr-color2);
+}
+img{
+    align-self: center;
+}
+a {
+    color:var(--lnk-color-us);
+}
+a:hover{
+    color: var(--lnk-color-us);
+}
+footer{
+    text-align: center;
+    font-size: 0.7rem;
+}
+.vurgu{
+    color: var(--lnk-color-us);
+    font-family: montserrat, ExtraBold;
+}
+.iletisim{
+    text-align: left;
+    color: var(--txt-color);
+}
+.iletisim:hover{
+    color: var(--lnk-color-us);
+}
