@@ -1,3 +1,6 @@
+*{
+    box-sizing: border-box;
+}
 :root{
     --bg-color: rgb(13, 13, 14);
     --txt-color: rgb(162, 162, 162);
@@ -5,11 +8,20 @@
     --hdr-color2: rgb(149, 6, 220);
     --lnk-color-us: rgb(213, 46, 0);
     --lnk-color-s: rgb(213, 46, 129);
+    --main-color:rgb(1, 173, 183);
+    --tb-color: rgb(26, 26, 26);
 
 }
 
 
+main{
+    max-width: 1200px;
+    margin: 10px 480px ;
+    padding: 10px;
+    border-radius: 32px;
+    background-color: var(--tb-color);
 
+}
 body {
     font-family: montserrat, Bold;
     font-size: 0.8rem;
@@ -43,10 +55,72 @@ footer{
     color: var(--lnk-color-us);
     font-family: montserrat, ExtraBold;
 }
-.iletisim{
-    text-align: left;
-    color: var(--txt-color);
+.ortala{
+    margin:10px 190px;
 }
-.iletisim:hover{
-    color: var(--lnk-color-us);
+
+
+
+table{
+    border-collapse: collapse;
+    width: 70%;
+    margin: 2rem auto;
+}
+caption{
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+th, td{
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--hdr-color2);
+}
+th {
+    background-color:var(--main-color);
+    color: var(--bg-color);
+}
+tbody tr:nth-child(even){
+    background-color: var(--tb-color);
+}
+
+
+input , textarea, select{
+    width: 100%;
+    max-width: 800px;
+    margin: 5px 0px;
+    padding: 8px 10px;
+    border: 1px solid var(--hdr-color2);
+    text-align: center;
+    border-radius: 40px;
+}
+input[type="checkbox"]{
+    width: auto;
+}
+button{
+    width: 100%;
+    margin:5px 0;
+    max-width: 600px;
+    padding:8px 10px;
+    text-align: center;
+    border-radius: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: var(--hdr-color);
+    color: var(--txt-color);
+    border:1px solid var(--hdr-color2);
+}
+button:hover{
+    background-color:var(--hdr-color2);
+    color:white;
+}
+
+
+
+header{
+    display: flex;
+    align-items:center;
+    gap: 32px;
+    padding: 12px 48px;
+    background-color: var(--tb-color);
 }
