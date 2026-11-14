@@ -2,32 +2,52 @@
         <head>
             <title>Enes Kocakoglu</title>
             <link rel="stylesheet" href="css/first.css">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
         </head>
         <body>
             <header>
-                <a href="Mainpage.html"><img src="pics/home_button_unselected.svg" alt="Home button" width="128"></a>
                 <h1>Hoş Geldiniz</h1>
-            </header><br><br>
+                <a href="Mainpage.html" class="logo-general">
+                    <img src="pics/home_button_unselected.svg" alt="Home button" class="logo-normal" width="256">
+                    <img src="pics/home_button_selected.svg" alt="Home button glow" class="logo-glow" width="256">
+                </a>
+                <div class="header-right">
+                    <nav class="general-nav">
+                        <ul>
+                            <li><a href="Whoami.html">Ben kimim</a></li>
+                            <li><a href="Blog.html">Blogum</a></li>
+                            <li><a href="Tech.html">Teknolojik Gelişmeler</a></li>
+                        </ul>
+                    </nav>
+                    <a href="Sign_In.html" class="btn-sgnin">Giriş Yap / Kayıt Ol</a>
+                </div>
+            </header>
+            <br><br>
         <main>
-            <section id="Amacim ne">
+            <section id="Giris">
                 <h3>NEDEN BÖYLE BİR SİTE VAR</h3>
                 <br>
                 <p>Bu sitenin kurulum amacı aslında <strong><span class="vurgu"> Ağ Tabanlı Programlamaya Giriş [BLM2537]</span></strong> dersine proje olarak sunmak.</p> 
                 <p>Ayrıca kişisel bir web sitem olmasının hoşuma gideceğini düşündüğüm için kurmakta olduğum site. Bir şeyler öğrenirken öğrendiğim şeylerin burada durması hoşuma gidecektir eminim.</p>
-                <p>Umarım domain almakla ilgilenirim, bu site birilerine ulaşabilir...</p>
+                <p>Umarım domain almakla ilgilenirim, bu site birilerine ulaşabilir... </p>
 
             </section>
-            <section id="Menüler">
-                <ul>
-                    <li><a href="Whoami.html">Ben kimim</a>
-                    </li>
-                    <li><a href="">Blogum (belki yazarım)</a>
-                    </li>
-                    <li><a href="">Teknolojik gelişmeler</a>
-                    </li>
-                    <li><a href="Sign_In.html">Giriş Yap/Kayıt Ol</a>
-                    </li>
-                </ul>
+            <section id="Boxes" class="general">
+                <a href="Whoami.html" class="box">
+                    <h3>Ben Kimim</h3>
+                    <img src="pics/cv.png" alt="CV">
+                    <p>Benim hakkımda bilgiler ve neler yapabildiğim hakkında bilgiler.</p>
+                </a>
+                <a href="Blog.html" class="box">
+                    <h3>Blogum</h3>
+                    <img src="pics/blog.png" alt="Blog">
+                    <p>Blogumda yazdığım yazılar ve paylaştığım bilgiler.</p>
+                </a>
+                <a href="Tech.html" class="box">
+                    <h3>Teknolojik Gelişmeler</h3>
+                    <img src="pics/microchip.png" alt="Teknolojik Gelişmeler">
+                    <p>Yazdığım ve paylaştığım teknolojik gelişmeler hakkında bilgiler.</p>
+                </a>
             </section>
            
         </main>
@@ -35,11 +55,14 @@
         <br>
         <footer>
             <h2>Benimle iletişime geçin</h2>
-            <strong><a href="mailto:enes_kocakoglu@outlook.com"> enes_kocakoglu@outlook.com</a></strong>
+            <strong><a href="mailto:enes_kocakoglu@outlook.com">
+                <img src="pics/email.png" alt="Email" width="20"> enes_kocakoglu@outlook.com</a></strong>
             <br>
-            <strong><a href="https://www.linkedin.com/in/enes-kocakoglu/">LinkedIn</a></strong>
+            <strong><a href="https://www.linkedin.com/in/enes-kocakoglu/">
+                <img src="pics/linkedin.png" alt="LinkedIn" width="20"> LinkedIn</a></strong>
             <br>
-            <strong><a href="https://github.com/fakekco">Github</a></strong>
+            <strong><a href="https://github.com/fakekco">
+                <img src="pics/github.png" alt="Github" width="20"> Github</a></strong>
             <p>&copy; 2026 Enes KOÇAKOĞLU &middot; Evet ders projesi</p>
         </footer>
         </body>
