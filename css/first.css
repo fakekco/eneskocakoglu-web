@@ -302,6 +302,50 @@ header h1{
     line-height: 1.5;
     color: var(--txt-color);
 }
+
+
+
+.pbox{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 16px;
+    min-height: 360px;
+    width: 360px;
+    background-color: var(--sctn-color);
+    border: 1px solid var(--hdr-color2);
+    border-radius: 24px;
+    padding: 8px 8px;
+    text-align: left;
+    text-decoration: none;
+    color: var(--txt-color);
+    transition: transform 0.3s ease,border-color 0.25s ease, box-shadow 0.3s ease;
+}
+.pbox:hover{
+    transform: translateY(-5px);
+    border-color: var(--main-color);
+    box-shadow: 0 0 12px var(--hdr-color2);
+}
+.pbox h3{
+    margin:auto;
+    margin-bottom: 12px;
+    margin-top: 8px;
+    font-size: 1.5rem;
+    color: var(--hdr-color3);
+}
+.pbox img{
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.pbox p{
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--txt-color);
+}
 /* Footer styles */
 footer{
     display: grid;
