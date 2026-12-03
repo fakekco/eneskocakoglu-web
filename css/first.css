@@ -30,17 +30,6 @@ main h3{
     font-size: 1.5rem;
     color: var(--hdr-color3);
 }
-section[id="Giris"]{
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 25px 30px;
-    border-radius: 32px;
-    background-color: var(--sctn-color);
-}
-section[id="Onizleme"]{
-    background-color: var(--sctn-color);
-}
 body {
     font-family: montserrat, Bold;
     font-size: 0.8rem;
