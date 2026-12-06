@@ -1,4 +1,4 @@
-<html lang="tr">
+<!DOCTYPE html lang="tr">
         <head>
             <title>Enes Kocakoglu/blog</title>
             <link rel="stylesheet" href="css/first.css">
@@ -29,34 +29,40 @@
                     <p>Bu sayfada yazdığım yazılar ve paylaştığım bilgiler yer alacaktır. </p>
                 </section>
                 <br>
+                <div class="filter-area">
+                    <button class="filter-btn active" data-filter="all">Tüm Yazılar</button>
+                    <button class="filter-btn" data-filter="tech">Teknoloji</button>
+                    <button class="filter-btn" data-filter="design">Tasarım</button>
+                    <button class="filter-btn" data-filter="personal">Kişisel</button>
+                </div>
                 <section id="Blog" class="general">
-                    <a href="" class="box">
-                        <h3>Başlık</h3>
+                    <a href="" class="box" data-kategori="tech">
+                        <h3>k6</h3>
                         <h1>dd/mm/yyyy</h1>
                         <p>Bu bir yazı örneğidir</p>
                     </a>
-                     <a href="" class="box">
-                        <h3>Başlık</h3>
+                     <a href="" class="box" data-kategori="design">
+                        <h3>k5</h3>
                         <h1>dd/mm/yyyy</h1>
                         <p>Bu bir yazı örneğidir</p>
                     </a>
-                     <a href="" class="box">
-                        <h3>Başlık</h3>
+                     <a href="" class="box" data-kategori="personal">
+                        <h3>k4</h3>
                         <h1>dd/mm/yyyy</h1>
                         <p>Bu bir yazı örneğidir</p>
                     </a>
-                     <a href="" class="box">
-                        <h3>Başlık</h3>
+                     <a href="" class="box" data-kategori="tech">
+                        <h3>k3</h3>
                         <h1>dd/mm/yyyy</h1>
                         <p>Bu bir yazı örneğidir</p>
                     </a>
-                     <a href="" class="box">
-                        <h3>Başlık</h3>
+                     <a href="" class="box" data-kategori="design">
+                        <h3>k2</h3>
                         <h1>dd/mm/yyyy</h1>
                         <p>Bu bir yazı örneğidir</p>
                     </a>
-                     <a href="" class="box">
-                        <h3>Başlık</h3>
+                     <a href="" class="box" data-kategori="personal">
+                        <h3>k1</h3>
                         <h1>dd/mm/yyyy</h1>
                         <p>Bu bir yazı örneğidir</p>
                     </a>
@@ -74,5 +80,8 @@
                 <img src="pics/github.png" alt="Github" width="20"> Github</a></strong>
             <p>&copy; 2026 Enes KOÇAKOĞLU &middot; Evet ders projesi</p>
         </footer>
+        <button id="tema-btn" class="yuvarlak-btn" aria-label="Temayı değiştir">☀️</button>
+        <button id="yukari-btn" class="yuvarlak-btn" aria-label="Yukarı çık">⬆</button>
+        <script src="js/main.js"></script>
             </body>
 </html>

@@ -12,6 +12,7 @@
     --main-color:rgb(1, 173, 183);
     --tb-color: rgb(26, 26, 26);
     --sctn-color: rgb(171, 0, 176);
+    --btn-txt-color:rgb(200, 234, 255);
 
 }
 
@@ -36,6 +37,16 @@ body {
     line-height: 1.3rem;
     color:var(--txt-color);
     background-color: var(--bg-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+body.acik{
+    --bg-color: rgb(245, 242, 250);
+    --txt-color: rgb(25, 20, 40);
+    --hdr-color3: rgb(0, 120, 150);
+    --tb-color: rgb(255, 255, 255);
+    --sctn-color: rgb(236, 214, 245);
+    --main-color: rgb(1, 150, 160);
+    --btn-txt-color: rgb(200, 234, 255);
 }
 h1{
     font-size: 2rem;
@@ -153,7 +164,7 @@ button{
     font-weight: bold;
     cursor: pointer;
     background-color: var(--hdr-color);
-    color: var(--txt-color);
+    color: var(--btn-txt-color);
     border:1px solid var(--hdr-color2);
 }
 button:hover{
@@ -229,7 +240,7 @@ header h1{
 .btn-sgnin{
     text-decoration: none;
     background-color: var(--hdr-color);
-    color: var(--txt-color);
+    color: var(--btn-txt-color);
     font-size: 1rem;
     border: 1px solid var(--hdr-color2);
     padding: 20px 40px;
@@ -239,7 +250,7 @@ header h1{
 }
 .btn-sgnin:hover{
     background-color: var(--hdr-color2);
-    color: var(--txt-color);
+    color: var(--btn-txt-color);
     box-shadow: 0 0 12px var(--hdr-color2);
 }
 /*Box styles */
@@ -334,6 +345,68 @@ header h1{
     font-size: 1rem;
     line-height: 1.5;
     color: var(--txt-color);
+}
+
+.yuvarlak-btn{
+    position: fixed;
+    bottom: 24px;
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    border-radius: 50%;
+    z-index: 100;
+}
+#tema-btn{
+     left: 48px;
+     bottom: 48px;
+}
+#yukari-btn{
+     right: 24px;
+     opacity: 0;
+     pointer-events: none;
+     transition: opacity 0.3s ease;
+    }
+#yukari-btn.show{
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.filter-area{
+    width: 100%;
+    max-width: 1200px;
+    background-color: var(--hdr-color3);
+    border-radius: 24px;
+    border: 1px solid var(--hdr-color2);
+    padding: 8px 16px;
+    display: flex;
+    margin:auto;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.filter-btn{
+    display: inline-block;
+    width:240px;
+    height: 60px;
+    margin: auto;
+    padding: 8px 20px;
+    font-size:0.8rem;
+}
+.filter-btn.active{
+    display: inline-block;
+    width:240px;
+    height: 70px;
+    background-color: var(--sctn-color);
+
+}
+.box.hidden{
+    display: none;
 }
 /* Footer styles */
 footer{
