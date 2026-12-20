@@ -104,3 +104,107 @@ if (blogAlani) {
         });
 }
 
+//====form massages
+function showMessage(message, isError) {
+    const mesajAlani =document.getElementById("form-mesaj");
+    mesajAlani.textContent = message;
+    mesajAlani.className = isError ? "hata" : "basarili";
+}
+
+//====sign up====
+const kayitFormu = document.getElementById("kayit-formu");
+
+if (kayitFormu){
+    kayitFormu.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const sifre= document.getElementById("password").value;
+        const sifreTekrar= document.getElementById("confirm_password").value;
+
+        if (sifre.length < 8 ){
+            showMessage("Şifre en az 8 karakter olmalıdır.", true);
+            return;
+        }
+        if (sifre !== sifreTekrar){
+            showMessage("Şifreler eşleşmiyor.", true);
+            return;
+        }
+
+        fetch("/api/kayit", {
+            method: "POST",
+            headers: { "Content-Type":"application/json" },
+            body: JSON.stringify({
+                kullanici_adi: document.getElementById("username").value,
+                email: document.getElementById("email").value,
+                ad_soyad: document.getElementById("fullname").value,
+                sifre: sifre
+            })
+        })
+            .then(function (response) {
+                return response.json();
+            })
+            .then(function(veri){
+                if (veri.hata){
+                    showMessage(veri.hata, true);
+                } else{
+                    showMessage("Kayıt başarılı! Giriş yapabilirsiniz.", false);
+                    setTimeout(function(){
+                        window.location.href = "Sign_In.html";    
+                    }, 1500);
+                }
+            });
+    });
+}
+
+//====sign in====
+const girisFormu = document.getElementById("sign-in");
+if (girisFormu){
+    girisFormu.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        fetch("/api/giris", {
+            method: "POST",
+            headers: { "Content-Type":"application/json" },
+            body: JSON.stringify({
+                kullanici_adi: document.getElementById("sign-in-username").value,
+                sifre: document.getElementById("sign-in-password").value
+            })
+        })
+            .then(function (response) {
+                return response.json();
+            })
+            .then(function(veri){
+                if (veri.hata){
+                    showMessage(veri.hata, true);
+                } else{
+                    showMessage("Giriş başarılı!", false);
+                    setTimeout(function(){
+                        window.location.href = "Mainpage.html";    
+                    }, 1500);
+                }
+            });
+    });
+}
+
+//==== header: logged in/out====
+const girisBtn = document.querySelector(".btn-sgnin");
+
+if (girisBtn) {
+    fetch("/api/ben")
+        .then(function (response) {
+            return response.json();
+        })
+        .then(function (veri) {
+            if (veri.giris_yapti){
+                girisBtn.textContent = "Çıkış Yap("+ veri.kullanici_adi + ")";
+                girisBtn.href="#";
+                girisBtn.addEventListener("click", function (event) {
+                    event.preventDefault();
+                    fetch("/api/cikis", { method: "POST" })
+                        .then(function(){
+                            window.location.reload();
+                        });
+                });
+            }
+        });
+}
