@@ -1,0 +1,77 @@
+<!DOCTYPE html lang="tr">
+        <head>
+            <title>Enes Kocakoglu/adminpage</title>
+            <link rel="stylesheet" href="css/first.css">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        </head>
+                <body>
+            <header>
+                <h1>Admin Paneli</h1>
+                <button id="tema-btn" class="theme-btn" aria-label="Temayı değiştir">☀️</button>
+                <a href="Mainpage.html" class="logo-general">
+                    <img src="pics/home_button_unselected.svg" alt="Home button" class="logo-normal" width="256">
+                    <img src="pics/home_button_selected.svg" alt="Home button glow" class="logo-glow" width="256">
+                </a>
+                <div class="header-right">
+                    <nav class="general-nav">
+                        <ul>
+                            <li><a href="Whoami.html">Ben kimim</a></li>
+                            <li><a href="Blog.html">Blogum</a></li>
+                            <li><a href="Tech.html">Teknolojik Gelişmeler</a></li>
+                        </ul>
+                    </nav>
+                    <a href="Sign_In.html" class="btn-sgnin">Giriş Yap / Kayıt Ol</a>
+                </div>
+            </header>
+            <main>
+            <p id="yetki-mesaji">Bu sayfayı görmek için admin hesabıyla giriş yapmalısın.</p>
+
+    <section id="admin-icerik" hidden>
+        <h3>Yeni Yazı</h3>
+        <form id="yazi-formu">
+            <input type="text" id="yazi-baslik" placeholder="Başlık" required>
+            <select id="yazi-kategori">
+                <option value="tech">Teknoloji</option>
+                <option value="design">Tasarım</option>
+                <option value="personal">Kişisel</option>
+            </select>
+            <input type="text" id="yazi-ozet" placeholder="Kısa özet (kartta görünür)">
+            <textarea id="yazi-icerik" rows="10" placeholder="Yazının tamamı" required></textarea>
+            <p id="form-mesaj"></p>
+            <button type="submit">Yayınla</button>
+        </form>
+
+        <h3>Yazılar</h3>
+        <table>
+            <thead>
+                <tr><th>Başlık</th><th>Tarih</th><th>Kategori</th><th></th></tr>
+            </thead>
+            <tbody id="yazi-listesi"></tbody>
+        </table>
+
+        <h3>Kullanıcılar</h3>
+        <table>
+            <thead>
+                <tr><th>Kullanıcı Adı</th><th>E-posta</th><th>Rol</th><th></th></tr>
+            </thead>
+            <tbody id="kullanici-listesi"></tbody>
+        </table>
+    </section>
+            </main>
+            <footer>
+            <h2>Benimle iletişime geçin</h2>
+            <strong><a href="mailto:enes_kocakoglu@outlook.com">
+                <img src="pics/email.png" alt="Email" width="20"> enes_kocakoglu@outlook.com</a></strong>
+            <br>
+            <strong><a href="https://www.linkedin.com/in/enes-kocakoglu/">
+                <img src="pics/linkedin.png" alt="LinkedIn" width="20"> LinkedIn</a></strong>
+            <br>
+            <strong><a href="https://github.com/fakekco">
+                <img src="pics/github.png" alt="Github" width="20"> Github</a></strong>
+            <p>&copy; 2026 Enes KOÇAKOĞLU &middot; Evet ders projesi</p>
+        </footer>
+
+        <button id="yukari-btn" class="yuvarlak-btn" aria-label="Yukarı çık">⬆</button>
+        <script src="js/main.js"></script>
+            </body>
+</html>

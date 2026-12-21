@@ -208,3 +208,137 @@ if (girisBtn) {
             }
         });
 }
+
+//=====Admin Panel====
+const adminIcerik = document.getElementById("admin-icerik");
+
+if (adminIcerik) {
+    fetch("/api/ben")
+    .then(function(response){
+        return response.json();
+    })
+    .then(function(veri){
+        if (veri.rol === "admin") {
+            adminIcerik.hidden = false;
+            document.getElementById("yetki-mesaji").hidden = true;
+            yazilariListele();
+            kullanicilariListele(veri.kullanici_adi);
+
+        }
+    });
+
+    //Yeni yazı formu
+    document.getElementById("yazi-formu").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        fetch("/api/yazilar",{
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                baslik: document.getElementById("yazi-baslik").value,
+                kategori: document.getElementById("yazi-kategori").value,
+                ozet: document.getElementById("yazi-ozet").value,
+                icerik: document.getElementById("yazi-icerik").value
+            })
+        })
+        .then(function (response){
+            return response.json();
+        })
+        .then(function(veri){
+            if(veri.hata){
+                showMessage(veri.hata, true);
+            }else{
+                showMessage(veri.mesaj, false);
+                document.getElementById("yazi-formu").reset();
+                yazilariListele();
+            }
+        });
+    });
+}
+
+function hucre(metin){
+    const td = document.createElement("td");
+    td.textContent = metin;
+    return td;
+}
+
+function silButonu(onayMetni, adres, sonra) {
+    const buton = document.createElement("button");
+    buton.textContent = "Sil";
+    buton.className = "sil-btn";
+
+    buton.addEventListener("click", function(){
+        if (!confirm(onayMetni)){
+            return;
+        }
+        fetch(adres, { method: "DELETE"})
+        .then(function(response){
+            return response.json();
+        })
+        .then(function(veri){
+            if (veri.hata){
+                alert(veri.hata);
+            } else {
+                sonra();
+            }
+        });
+    });
+    return buton;
+}
+    function yazilariListele() {
+        fetch("/api/yazilar")
+            .then(function(response){
+                return response.json();
+            })
+            .then(function(yazilar){
+                const tablo = document.getElementById("yazi-listesi");
+                tablo.innerHTML = "";
+                yazilar.forEach(function(yazi){
+                    const satir = document.createElement("tr");
+                    satir.appendChild(hucre(yazi.baslik));
+                    satir.appendChild(hucre(yazi.tarih));
+                    satir.appendChild(hucre(yazi.kategori));
+
+                    const islemhucresi = document.createElement("td");
+                    islemhucresi.appendChild(silButonu(
+                        "\""+ yazi.baslik + "\" silinsin mi? Sonsuza dek yok olacak.",
+                        "/api/yazilar/" + yazi.id,
+                        yazilariListele
+                    ));
+                    satir.appendChild(islemhucresi);
+
+                    tablo.appendChild(satir);
+                });
+            });
+    }
+function kullanicilariListele(benimAdim) {
+    fetch("/api/kullanicilar")
+    .then(function(response){
+    return response.json();
+    })
+    .then(function(kullanicilar){
+         const tablo = document.getElementById("kullanici-listesi");
+        tablo.innerHTML = "";
+
+        kullanicilar.forEach(function(kullanici){
+            const satir = document.createElement("tr");
+            satir.appendChild(hucre(kullanici.kullanici_adi));
+            satir.appendChild(hucre(kullanici.email));
+            satir.appendChild(hucre(kullanici.rol));
+
+        const islemHucresi = document.createElement("td");
+            if (kullanici.kullanici_adi !== benimAdim){
+                 islemHucresi.appendChild(silButonu(
+                    kullanici.kullanici_adi + " silinsin mi? Sonsuza kadar silinecek.",
+                    "/api/kullanicilar/" + kullanici.id,
+                    function(){
+                        kullanicilariListele(benimAdim);
+                    }
+                ));
+            }
+            satir.appendChild(islemHucresi);
+
+            tablo.appendChild(satir);
+        });
+    });
+}
